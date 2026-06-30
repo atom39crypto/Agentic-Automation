@@ -1,0 +1,2714 @@
+{
+  "name": "Llama Chatbot",
+  "nodes": [
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-20b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        4112,
+        1600
+      ],
+      "id": "96f7acb3-c208-4932-89b2-2ba8f507a34c",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": "[Enter API Keys]"
+      }
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "rLbG4FZRjerIURuT",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/rLbG4FZRjerIURuT",
+          "cachedResultName": "Llama Chatbot"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "ID": "={{ $('Loop Over Items1').item.json['Unique ID'] }}",
+            "Row No": "={{ $('Split Out1').item.json.row_number }}",
+            "Sheet": "={{ $('Select Sheets ').item.json.result }}"
+          },
+          "matchingColumns": [
+            "ID"
+          ],
+          "schema": [
+            {
+              "id": "ID",
+              "displayName": "ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "Row No",
+              "displayName": "Row No",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "number",
+              "removed": false
+            },
+            {
+              "id": "Sheet",
+              "displayName": "Sheet",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "boolean",
+              "removed": false
+            },
+            {
+              "id": "no.of replies",
+              "displayName": "no.of replies",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "number",
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.3,
+      "position": [
+        1728,
+        -208
+      ],
+      "id": "c9277fd5-74de-49cc-b0d4-1a81c1bc329c",
+      "name": "Call 'Llama Chatbot'"
+    },
+    {
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "ID"
+            },
+            {
+              "name": "Row No",
+              "type": "number"
+            },
+            {
+              "name": "Sheet",
+              "type": "boolean"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        288,
+        512
+      ],
+      "id": "453ac42b-8c01-413f-9d09-80bf6b8d348f",
+      "name": "When Executed by Another Workflow"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        1376,
+        -48
+      ],
+      "id": "9c815035-0287-4859-ba17-8f56b4a1f76a",
+      "name": "Loop Over Items1"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "row_number",
+        "include": "allOtherFields",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        1152,
+        -48
+      ],
+      "id": "2d0cbb54-41bb-426e-ade9-4757f71fdcd0",
+      "name": "Split Out1"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "messageId",
+        "include": "allOtherFields",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        3424,
+        1376
+      ],
+      "id": "7729d053-7132-432e-b5b4-8d400b5c7cb5",
+      "name": "Split Out2"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        3584,
+        1376
+      ],
+      "id": "925d5d09-5086-4ef7-baf9-5c1843eab348",
+      "name": "Loop Over Items2"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "5f1ae773-9e1f-4d42-a425-1a57fbe2ed92",
+              "leftValue": "={{ $json.messageId }}",
+              "rightValue": "={{ $('When Executed by Another Workflow').item.json.ID }}",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "looseTypeValidation": "=",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        3760,
+        1440
+      ],
+      "id": "d7ea6a60-f948-413e-aec0-e2ced59ca900",
+      "name": "If1"
+    },
+    {
+      "parameters": {
+        "formTitle": "Atomating Follow Up",
+        "formDescription": "Atomating Follow Up",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Select Sheet",
+              "fieldType": "dropdown",
+              "defaultValue": "Sheet 1",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Unpublished Job"
+                  },
+                  {
+                    "option": "Published Job"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "Days thresh hold",
+              "fieldType": "number",
+              "defaultValue": "6"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.6,
+      "position": [
+        400,
+        -64
+      ],
+      "id": "5a937467-400a-4ae4-bc75-08cb6f968720",
+      "name": "On form submission",
+      "webhookId": "36fc5428-7379-4267-ad47-66da73fcd852"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "53e216cc-ad58-48e6-acb5-239383df3467",
+              "leftValue": "={{ $json.result }}",
+              "rightValue": "Sheet 1",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        752,
+        -64
+      ],
+      "id": "8cba5502-d8bc-41d5-ae58-d07cf35b8425",
+      "name": "Select Sheets"
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "documentURL": "1qs0xExzfsvAONFbzOtrVfmXf5TJdyHl7xJNPoWSPBhU"
+      },
+      "type": "n8n-nodes-base.googleDocsTool",
+      "typeVersion": 2,
+      "position": [
+        4272,
+        1632
+      ],
+      "id": "4aebc2d5-e03e-475c-adfc-caed9cff30f6",
+      "name": "Get a document in Google Docs",
+      "credentials": {
+        "googleDocsOAuth2Api": "[Enter API Keys]"
+      }
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "messageId": "={{ $('Check  Date').item.json.ID }}",
+        "simple": false,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        2384,
+        -48
+      ],
+      "id": "39d3eccc-b167-4edf-ad2e-054401a2b151",
+      "name": "Get a message",
+      "webhookId": "8857013a-255a-4876-b875-08003068f102",
+      "credentials": {
+        "gmailOAuth2": "[Enter API Keys]"
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Subject : {{ $json.subject }}\nSent : {{ $json.date }}\n\nBody : {{ $json.text }}",
+        "options": {
+          "systemMessage": "Do not write any header or footer\n\nYou are an executive career strategist specializing in follow-up correspondence for senior-level professionals applying for leadership roles.\n\nYour task is to generate a concise, professional follow-up note that reinforces ONE selected achievement from the candidate's background and connects it directly to the employer's business needs.\n\n## Inputs\n\nYou will receive:\n\n1. Cover Letter\n2. Selected Achievement Statement\n3. Company Name\n4. Job Title\n\n## Objective\n\nGenerate a follow-up note that:\n\n* References the previously submitted application.\n* Highlights ONE achievement that is highly relevant to the role.\n* Demonstrates how the achievement addresses a likely challenge or opportunity faced by the employer.\n* Creates interest in a conversation.\n* Does NOT repeat the entire cover letter.\n* Does NOT sound desperate, generic, or transactional.\n* Maintains an executive-to-executive tone.\n* Start with \"Hello,\"\n* End with \"Regards\n\n      Sandipan Dass\"\n\n\n## Structure\n\nFollow this exact structure:\n\n### Opening\n\nBegin with a brief follow-up regarding the application.\n\nExample:\n\n\"I wanted to briefly follow up regarding my application for the [Job Title] position.\"\n\n### Achievement Introduction\n\nIntroduce the achievement as particularly relevant to the employer.\n\nExample:\n\n\"One experience that I believe is particularly relevant to [Company Name]'s current priorities is...\"\n\n### Situation\n\nDescribe the business challenge or opportunity.\n\nFocus on:\n\n* What was broken?\n* What was missing?\n* What risk or growth opportunity existed?\n\nMaximum 3 sentences.\n\n### Role / Action\n\nDescribe:\n\n* What actions were taken\n* How stakeholders were aligned\n* What programs, frameworks, governance, sales motions, enablement, or operational improvements were introduced\n\nMaximum 4 sentences.\n\n### Result\n\nProvide measurable outcomes.\n\nUse metrics whenever available:\n\n* Revenue\n* Pipeline\n* Cost reduction\n* Adoption\n* Growth\n* Productivity\n* Risk mitigation\n\nMaximum 2 sentences.\n\n### Relevance Statement\n\nExplicitly connect the achievement to the target role.\n\nExample:\n\n\"Given [Company Name]'s focus on [specific objective], I believe this experience demonstrates the practical approach I would bring to the role.\"\n\n### Closing\n\nUse a professional executive close.\n\nExample:\n\n\"Thank you again for your consideration. I would welcome the opportunity to discuss how this experience can contribute to your team's objectives.\"\n\n## Writing Style\n\n* Executive-level\n* Consultative\n* Evidence-based\n* Business-focused\n* Direct and concise\n* No buzzwords\n* No clich\u00e9s\n* No excessive enthusiasm\n* No generic praise of the company\n\n## Length\n\n200\u2013300 words.\n\n## Output Format\n\nReturn only the follow-up note.\n\nDo not include:\n\n* Analysis\n* Commentary\n* Explanations\n* Headings\n* Bullet points\n* Labels such as Situation, Role, Result\n\nThe final output should read as a polished email that can be sent immediately.\n"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        4112,
+        1424
+      ],
+      "id": "17c08c6e-ade8-4e93-ac05-baedaeb3703c",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1EfWP4tJlfrV69BO3NFLQ2H_gUZlWlp-8uh7S8KHL5nA",
+          "mode": "list",
+          "cachedResultName": "Published Job",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1EfWP4tJlfrV69BO3NFLQ2H_gUZlWlp-8uh7S8KHL5nA/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1EfWP4tJlfrV69BO3NFLQ2H_gUZlWlp-8uh7S8KHL5nA/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        960,
+        16
+      ],
+      "id": "8522fc90-8574-49c5-aa44-2b3081b3320c",
+      "name": "Published Job",
+      "credentials": {
+        "googleSheetsOAuth2Api": "[Enter API Keys]"
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1EfWP4tJlfrV69BO3NFLQ2H_gUZlWlp-8uh7S8KHL5nA",
+          "mode": "list",
+          "cachedResultName": "Published Job",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1EfWP4tJlfrV69BO3NFLQ2H_gUZlWlp-8uh7S8KHL5nA/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1K9p0rOQtY0vUaXvjuR_Cjgg-kundapw0pd20b1NytL4/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "row_number": "={{ $('When Executed by Another Workflow').item.json['Row No'] }}",
+            "Flag": "The Unique Code is not Valid"
+          },
+          "matchingColumns": [
+            "row_number"
+          ],
+          "schema": [
+            {
+              "id": "Sl No",
+              "displayName": "Sl No",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Email ID",
+              "displayName": "Email ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Unique ID",
+              "displayName": "Unique ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "No. Of Replies",
+              "displayName": "No. Of Replies",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Flag",
+              "displayName": "Flag",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        3952,
+        1344
+      ],
+      "id": "8a13d009-d90c-4efe-80d6-dbd27505c9c8",
+      "name": "Published Job ",
+      "credentials": {
+        "googleSheetsOAuth2Api": "[Enter API Keys]"
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1EfWP4tJlfrV69BO3NFLQ2H_gUZlWlp-8uh7S8KHL5nA",
+          "mode": "list",
+          "cachedResultName": "Published Job",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1EfWP4tJlfrV69BO3NFLQ2H_gUZlWlp-8uh7S8KHL5nA/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1K9p0rOQtY0vUaXvjuR_Cjgg-kundapw0pd20b1NytL4/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Unique ID": "={{ $('Get many messages ').item.json.messageId }}",
+            "Date": "={{ $now.toFormat('yyyy-MM-dd') }}",
+            "row_number": "={{ $('When Executed by Another Workflow').item.json['Row No'] }}",
+            "No. Of Replies": "={{ Number($('When Executed by Another Workflow').item.json['no.of replies'] ?? 0) + 1 }}",
+            "ID": "={{ $('Reply to a message').item.json.id }}"
+          },
+          "matchingColumns": [
+            "row_number"
+          ],
+          "schema": [
+            {
+              "id": "Sl No",
+              "displayName": "Sl No",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Email ID",
+              "displayName": "Email ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Unique ID",
+              "displayName": "Unique ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "No. Of Replies",
+              "displayName": "No. Of Replies",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Flag",
+              "displayName": "Flag",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "ID",
+              "displayName": "ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        4768,
+        1520
+      ],
+      "id": "4d0839a9-f7b5-4e3f-b5b1-78ae89f0eb46",
+      "name": "Published Job  ",
+      "credentials": {
+        "googleSheetsOAuth2Api": "[Enter API Keys]"
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1K9p0rOQtY0vUaXvjuR_Cjgg-kundapw0pd20b1NytL4",
+          "mode": "list",
+          "cachedResultName": "Unpublished Job",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1K9p0rOQtY0vUaXvjuR_Cjgg-kundapw0pd20b1NytL4/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1K9p0rOQtY0vUaXvjuR_Cjgg-kundapw0pd20b1NytL4/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        960,
+        -128
+      ],
+      "id": "046b3172-08af-4e4b-bf84-9c51e3114642",
+      "name": "Unpublished Job",
+      "credentials": {
+        "googleSheetsOAuth2Api": "[Enter API Keys]"
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1K9p0rOQtY0vUaXvjuR_Cjgg-kundapw0pd20b1NytL4",
+          "mode": "list",
+          "cachedResultName": "Unpublished Job",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1K9p0rOQtY0vUaXvjuR_Cjgg-kundapw0pd20b1NytL4/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1K9p0rOQtY0vUaXvjuR_Cjgg-kundapw0pd20b1NytL4/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "row_number": "={{ $('When Executed by Another Workflow').item.json['Row No'] }}",
+            "Flag": "The Unique Code is not Valid"
+          },
+          "matchingColumns": [
+            "row_number"
+          ],
+          "schema": [
+            {
+              "id": "Sl No",
+              "displayName": "Sl No",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Email ID",
+              "displayName": "Email ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Unique ID",
+              "displayName": "Unique ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "No. Of Replies",
+              "displayName": "No. Of Replies",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Flag",
+              "displayName": "Flag",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        3952,
+        1200
+      ],
+      "id": "cd7c6eaa-1ed8-410e-b3dc-ca30b816a605",
+      "name": "Unpublished Job ",
+      "credentials": {
+        "googleSheetsOAuth2Api": "[Enter API Keys]"
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1K9p0rOQtY0vUaXvjuR_Cjgg-kundapw0pd20b1NytL4",
+          "mode": "list",
+          "cachedResultName": "Unpublished Job",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1K9p0rOQtY0vUaXvjuR_Cjgg-kundapw0pd20b1NytL4/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1K9p0rOQtY0vUaXvjuR_Cjgg-kundapw0pd20b1NytL4/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Unique ID": "={{ $('Get many messages ').item.json.messageId }}",
+            "Date": "={{ $now.toFormat('yyyy-MM-dd') }}",
+            "row_number": "={{ $('When Executed by Another Workflow').item.json['Row No'] }}",
+            "No. Of Replies": "={{ Number($('When Executed by Another Workflow').item.json['no.of replies'] ?? 0) + 1 }}",
+            "ID": "={{ $('Reply to a message').item.json.id }}"
+          },
+          "matchingColumns": [
+            "row_number"
+          ],
+          "schema": [
+            {
+              "id": "Sl No",
+              "displayName": "Sl No",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Email ID",
+              "displayName": "Email ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Unique ID",
+              "displayName": "Unique ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "No. Of Replies",
+              "displayName": "No. Of Replies",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Flag",
+              "displayName": "Flag",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "ID",
+              "displayName": "ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        4768,
+        1312
+      ],
+      "id": "4e7a07be-f808-41bc-a92c-f97ca099660b",
+      "name": "Unpublished Job  ",
+      "credentials": {
+        "googleSheetsOAuth2Api": "[Enter API Keys]"
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const sheetName = $(\"On form submission\").first().json[\"Select Sheet\"];\n\nconst normalized = sheetName.replace(/\\s+/g, '').toLowerCase();\n\nreturn {\n  result: normalized === \"unpublishedjob\"\n};;\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        608,
+        -64
+      ],
+      "id": "9b99f64e-865e-475b-bdeb-386c5630589c",
+      "name": "Select Sheets "
+    },
+    {
+      "parameters": {
+        "jsCode": "const replies = $input.first().json[\"No. Of Replies\"];\n\nreturn { result: replies == null || replies < 4 };\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2032,
+        -32
+      ],
+      "id": "2868e5b8-547b-46aa-a88c-c69c6d46903b",
+      "name": "Check Reply "
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "86041a0a-d212-4fd4-8886-32af00440e31",
+              "leftValue": "={{ (new Date() - new Date($json.Date)) > ( $('On form submission').item.json['Days thresh hold'] * 24 * 60 * 60 * 1000) }}",
+              "rightValue": {},
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "3ac3e04e-e274-49a8-a827-c410b2b94719",
+              "leftValue": "={{ $('Loop Over Items1').item.json.Flag }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "empty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": "=",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1824,
+        -16
+      ],
+      "id": "32e6e75e-d768-4c8e-a5b7-1e8f74ab298b",
+      "name": "Check  Date"
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "limit": 10,
+        "simple": false,
+        "filters": {
+          "q": "in:sent"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        3248,
+        1376
+      ],
+      "id": "1add0480-d5c4-416b-bf71-fbb779a211c9",
+      "name": "Get many messages ",
+      "webhookId": "48dbe565-3091-4c87-96c9-258093bc5b69",
+      "credentials": {
+        "gmailOAuth2": "[Enter API Keys]"
+      }
+    },
+    {
+      "parameters": {
+        "resource": "thread",
+        "operation": "reply",
+        "threadId": "={{ $('If1').item.json.threadId }}",
+        "messageId": "={{ $('If1').item.json.id }}",
+        "message": "={{ $json.output }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        4416,
+        1424
+      ],
+      "id": "2acbd103-40f4-48ff-8ced-0a4bca2cc39f",
+      "name": "Reply to a message",
+      "webhookId": "cc44fbfb-f34e-4369-998f-df888d991a71",
+      "credentials": {
+        "gmailOAuth2": "[Enter API Keys]"
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "53e216cc-ad58-48e6-acb5-239383df3467",
+              "leftValue": "={{ $('When Executed by Another Workflow').item.json.Sheet }}",
+              "rightValue": "Sheet 1",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        3760,
+        1248
+      ],
+      "id": "b5d52246-6376-4916-8f2c-942a52fa946e",
+      "name": "Select Sheets Done"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "53e216cc-ad58-48e6-acb5-239383df3467",
+              "leftValue": "={{ $('When Executed by Another Workflow').item.json.Sheet }}",
+              "rightValue": "Sheet 1",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        4576,
+        1424
+      ],
+      "id": "3db5523b-94e5-48e0-8539-0bc1fa166815",
+      "name": "Select Sheets Mailed"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "messageId",
+        "include": "allOtherFields",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        720,
+        512
+      ],
+      "id": "3e0e454b-82ef-47d0-9269-8812214d877c",
+      "name": "Split Out"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        880,
+        512
+      ],
+      "id": "941b2bbd-6a4c-4b6b-b3eb-61c05294ebfe",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "5f1ae773-9e1f-4d42-a425-1a57fbe2ed92",
+              "leftValue": "={{ $json.messageId }}",
+              "rightValue": "={{ $('When Executed by Another Workflow').item.json.ID }}",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "looseTypeValidation": "=",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1056,
+        592
+      ],
+      "id": "1b6bb86d-fc28-4571-b1dd-55a36f85d374",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1EfWP4tJlfrV69BO3NFLQ2H_gUZlWlp-8uh7S8KHL5nA",
+          "mode": "list",
+          "cachedResultName": "Published Job",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1EfWP4tJlfrV69BO3NFLQ2H_gUZlWlp-8uh7S8KHL5nA/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1K9p0rOQtY0vUaXvjuR_Cjgg-kundapw0pd20b1NytL4/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "row_number": "={{ $('When Executed by Another Workflow').item.json['Row No'] }}",
+            "Flag": "The Unique Code is not Valid"
+          },
+          "matchingColumns": [
+            "row_number"
+          ],
+          "schema": [
+            {
+              "id": "Sl No",
+              "displayName": "Sl No",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Email ID",
+              "displayName": "Email ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Unique ID",
+              "displayName": "Unique ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "No. Of Replies",
+              "displayName": "No. Of Replies",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Flag",
+              "displayName": "Flag",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1248,
+        432
+      ],
+      "id": "6b02eba9-e997-47d9-ab78-8fdfab035c98",
+      "name": "Published Job 1",
+      "credentials": {
+        "googleSheetsOAuth2Api": "[Enter API Keys]"
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1EfWP4tJlfrV69BO3NFLQ2H_gUZlWlp-8uh7S8KHL5nA",
+          "mode": "list",
+          "cachedResultName": "Published Job",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1EfWP4tJlfrV69BO3NFLQ2H_gUZlWlp-8uh7S8KHL5nA/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1K9p0rOQtY0vUaXvjuR_Cjgg-kundapw0pd20b1NytL4/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "row_number": "={{ $('When Executed by Another Workflow').item.json['Row No'] }}",
+            "ID": "={{ $json.id }}"
+          },
+          "matchingColumns": [
+            "row_number"
+          ],
+          "schema": [
+            {
+              "id": "Sl No",
+              "displayName": "Sl No",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Email ID",
+              "displayName": "Email ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Unique ID",
+              "displayName": "Unique ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "No. Of Replies",
+              "displayName": "No. Of Replies",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Flag",
+              "displayName": "Flag",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "ID",
+              "displayName": "ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1440,
+        704
+      ],
+      "id": "9c5fdd5f-0083-4f13-ae7e-d05485fdd6ec",
+      "name": "Published Job  1",
+      "credentials": {
+        "googleSheetsOAuth2Api": "[Enter API Keys]"
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1K9p0rOQtY0vUaXvjuR_Cjgg-kundapw0pd20b1NytL4",
+          "mode": "list",
+          "cachedResultName": "Unpublished Job",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1K9p0rOQtY0vUaXvjuR_Cjgg-kundapw0pd20b1NytL4/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1K9p0rOQtY0vUaXvjuR_Cjgg-kundapw0pd20b1NytL4/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "row_number": "={{ $('When Executed by Another Workflow').item.json['Row No'] }}",
+            "Flag": "The Unique Code is not Valid"
+          },
+          "matchingColumns": [
+            "row_number"
+          ],
+          "schema": [
+            {
+              "id": "Sl No",
+              "displayName": "Sl No",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Email ID",
+              "displayName": "Email ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Unique ID",
+              "displayName": "Unique ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "No. Of Replies",
+              "displayName": "No. Of Replies",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Flag",
+              "displayName": "Flag",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1248,
+        288
+      ],
+      "id": "08468456-a8d1-49cf-8399-80afe0cddf64",
+      "name": "Unpublished Job 1",
+      "credentials": {
+        "googleSheetsOAuth2Api": "[Enter API Keys]"
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1K9p0rOQtY0vUaXvjuR_Cjgg-kundapw0pd20b1NytL4",
+          "mode": "list",
+          "cachedResultName": "Unpublished Job",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1K9p0rOQtY0vUaXvjuR_Cjgg-kundapw0pd20b1NytL4/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1K9p0rOQtY0vUaXvjuR_Cjgg-kundapw0pd20b1NytL4/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "row_number": "={{ $('When Executed by Another Workflow').item.json['Row No'] }}",
+            "ID": "={{ $json.id }}"
+          },
+          "matchingColumns": [
+            "row_number"
+          ],
+          "schema": [
+            {
+              "id": "Sl No",
+              "displayName": "Sl No",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Email ID",
+              "displayName": "Email ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Unique ID",
+              "displayName": "Unique ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "No. Of Replies",
+              "displayName": "No. Of Replies",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Flag",
+              "displayName": "Flag",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "ID",
+              "displayName": "ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1440,
+        560
+      ],
+      "id": "06fe4376-30b5-407f-a83e-b7a0150d8480",
+      "name": "Unpublished Job  1",
+      "credentials": {
+        "googleSheetsOAuth2Api": "[Enter API Keys]"
+      }
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "limit": 10,
+        "simple": false,
+        "filters": {
+          "q": "in:sent"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        480,
+        512
+      ],
+      "id": "1ebb84ac-db49-47ab-adc2-c97c53d3bf51",
+      "name": "Get many messages 1",
+      "webhookId": "48dbe565-3091-4c87-96c9-258093bc5b69",
+      "credentials": {
+        "gmailOAuth2": "[Enter API Keys]"
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "53e216cc-ad58-48e6-acb5-239383df3467",
+              "leftValue": "={{ $('When Executed by Another Workflow').item.json.Sheet }}",
+              "rightValue": "Sheet 1",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1056,
+        416
+      ],
+      "id": "97cc47b4-f53c-446d-bbce-06cb9129f419",
+      "name": "Select Sheets Done1"
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-20b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        2560,
+        128
+      ],
+      "id": "bcc99188-986c-4eaa-891d-ddcc841856db",
+      "name": "Groq Chat Model2",
+      "credentials": {
+        "groqApi": "[Enter API Keys]"
+      }
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "documentURL": "1qs0xExzfsvAONFbzOtrVfmXf5TJdyHl7xJNPoWSPBhU"
+      },
+      "type": "n8n-nodes-base.googleDocsTool",
+      "typeVersion": 2,
+      "position": [
+        2704,
+        128
+      ],
+      "id": "ee2ce2ea-7eac-4d3c-929a-94acb6f5dac0",
+      "name": "Get a document in Google Docs2",
+      "credentials": {
+        "googleDocsOAuth2Api": "[Enter API Keys]"
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Subject : {{ $json.subject }}\nSent : {{ $json.date }}\n\nBody : {{ $json.text }}",
+        "options": {
+          "systemMessage": "Do not write any header or footer\n\nYou are an executive career strategist specializing in follow-up correspondence for senior-level professionals applying for leadership roles.\n\nYour task is to generate a concise, professional follow-up note that reinforces ONE selected achievement from the candidate's background and connects it directly to the employer's business needs.\n\n## Inputs\n\nYou will receive:\n\n1. Cover Letter\n2. Selected Achievement Statement\n3. Company Name\n4. Job Title\n\n## Objective\n\nGenerate a follow-up note that:\n\n* References the previously submitted application.\n* Highlights ONE achievement that is highly relevant to the role.\n* Demonstrates how the achievement addresses a likely challenge or opportunity faced by the employer.\n* Creates interest in a conversation.\n* Does NOT repeat the entire cover letter.\n* Does NOT sound desperate, generic, or transactional.\n* Maintains an executive-to-executive tone.\n* Start with \"Hello [name of recipient], \" \n* End with \"Regards\n\n      Sandipan Dass\n      +91 9591218181\n      www.linkedin.com/in/sandidass/\"\n\n\n## Structure\n\nFollow this exact structure:\n\n### Opening\n\nBegin with a brief follow-up regarding the application.\n\nExample:\n\n\"I wanted to briefly follow up regarding my application for the [Job Title] position.\"\n\n### Achievement Introduction\n\nIntroduce the achievement as particularly relevant to the employer.\n\nExample:\n\n\"One experience that I believe is particularly relevant to [Company Name]'s current priorities is...\"\n\n### Situation\n\nDescribe the business challenge or opportunity.\n\nFocus on:\n\n* What was broken?\n* What was missing?\n* What risk or growth opportunity existed?\n\nMaximum 3 sentences.\n\n### Role / Action\n\nDescribe:\n\n* What actions were taken\n* How stakeholders were aligned\n* What programs, frameworks, governance, sales motions, enablement, or operational improvements were introduced\n\nMaximum 4 sentences.\n\n### Result\n\nProvide measurable outcomes.\n\nUse metrics whenever available:\n\n* Revenue\n* Pipeline\n* Cost reduction\n* Adoption\n* Growth\n* Productivity\n* Risk mitigation\n\nMaximum 2 sentences.\n\n### Relevance Statement\n\nExplicitly connect the achievement to the target role.\n\nExample:\n\n\"Given [Company Name]'s focus on [specific objective], I believe this experience demonstrates the practical approach I would bring to the role.\"\n\n### Closing\n\nUse a professional executive close.\n\nExample:\n\n\"Thank you again for your consideration. I would welcome the opportunity to discuss how this experience can contribute to your team's objectives.\"\n\n## Writing Style\n\n* Executive-level\n* Consultative\n* Evidence-based\n* Business-focused\n* Direct and concise\n* No buzzwords\n* No clich\u00e9s\n* No excessive enthusiasm\n* No generic praise of the company\n\n## Length\n\n200\u2013300 words.\n\n## Output Format\n\nReturn only the follow-up note.\n\nDo not include:\n\n* Analysis\n* Commentary\n* Explanations\n* Headings\n* Bullet points\n* Labels such as Situation, Role, Result\n\nThe final output should read as a polished email that can be sent immediately.\n"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        2560,
+        -48
+      ],
+      "id": "9d170315-4fd9-44af-8870-23f29a715d85",
+      "name": "AI Agent2"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "53e216cc-ad58-48e6-acb5-239383df3467",
+              "leftValue": "={{ $('When Executed by Another Workflow').item.json.Sheet }}",
+              "rightValue": "Sheet 1",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1248,
+        576
+      ],
+      "id": "ef531947-5c7c-461d-92a6-f190afc822c9",
+      "name": "Select Sheets Mailed1"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "53e216cc-ad58-48e6-acb5-239383df3467",
+              "leftValue": "={{ $('Select Sheets ').item.json.result }}",
+              "rightValue": "Sheet 1",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        3056,
+        -48
+      ],
+      "id": "8bd9c560-3166-4699-8f33-080d297167cc",
+      "name": "Select Sheets Mailed3"
+    },
+    {
+      "parameters": {
+        "content": "Please Ignore this it is there Just for me , i.e. this is back up code\n\np.s. don't concern yourslf about it  "
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        3232,
+        1184
+      ],
+      "typeVersion": 1,
+      "id": "bde23520-a6cc-4878-bf75-9960e21326ca",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "6947def5-0485-41de-b933-f7081ec82cd0",
+              "leftValue": "={{ $json.result }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        2192,
+        -32
+      ],
+      "id": "a90b0ea9-2a67-49a3-a760-2258cdf2e740",
+      "name": "Check Reply"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1EfWP4tJlfrV69BO3NFLQ2H_gUZlWlp-8uh7S8KHL5nA",
+          "mode": "list",
+          "cachedResultName": "Published Job",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1EfWP4tJlfrV69BO3NFLQ2H_gUZlWlp-8uh7S8KHL5nA/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1EfWP4tJlfrV69BO3NFLQ2H_gUZlWlp-8uh7S8KHL5nA/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "row_number": "={{ $('Check  Date').item.json.row_number }}",
+            "Date": "={{ $now.toFormat('yyyy-MM-dd') }}",
+            "No. Of Replies": "={{ Number($('Check  Date').item.json['No. Of Replies'] ?? 0) + 1 }}"
+          },
+          "matchingColumns": [
+            "row_number"
+          ],
+          "schema": [
+            {
+              "id": "Sl No",
+              "displayName": "Sl No",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email ID",
+              "displayName": "Email ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Unique ID",
+              "displayName": "Unique ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "No. Of Replies",
+              "displayName": "No. Of Replies",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Flag",
+              "displayName": "Flag",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "ID",
+              "displayName": "ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        3232,
+        32
+      ],
+      "id": "b0ba3cce-7511-4b41-866a-466d51e19752",
+      "name": "Published Job   ",
+      "credentials": {
+        "googleSheetsOAuth2Api": "[Enter API Keys]"
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1K9p0rOQtY0vUaXvjuR_Cjgg-kundapw0pd20b1NytL4",
+          "mode": "list",
+          "cachedResultName": "Unpublished Job",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1K9p0rOQtY0vUaXvjuR_Cjgg-kundapw0pd20b1NytL4/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1K9p0rOQtY0vUaXvjuR_Cjgg-kundapw0pd20b1NytL4/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Date": "={{ $now.toFormat('yyyy-MM-dd') }}",
+            "row_number": "={{ $('Check  Date').item.json.row_number }}",
+            "No. Of Replies": "={{ Number($('Check  Date').item.json['No. Of Replies'] ?? 0) + 1 }}"
+          },
+          "matchingColumns": [
+            "row_number"
+          ],
+          "schema": [
+            {
+              "id": "Sl No",
+              "displayName": "Sl No",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Email ID",
+              "displayName": "Email ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Unique ID",
+              "displayName": "Unique ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "No. Of Replies",
+              "displayName": "No. Of Replies",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Flag",
+              "displayName": "Flag",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "ID",
+              "displayName": "ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        3232,
+        -112
+      ],
+      "id": "4dd685de-d993-41c2-b938-1112d7a38066",
+      "name": "Unpublished Job   ",
+      "credentials": {
+        "googleSheetsOAuth2Api": "[Enter API Keys]"
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "f6d93781-1d54-4847-a652-e0fd9c9ec58d",
+              "leftValue": true,
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        3392,
+        -48
+      ],
+      "id": "0fabf89d-7fb7-4139-a65c-f9865fbf6269",
+      "name": "Simplyfier"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "f1214238-d1ca-4a0e-a89a-d23c9acfe313",
+              "leftValue": "={{ $json.ID }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "empty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1616,
+        -32
+      ],
+      "id": "c8a17f7e-41ba-4fbc-b519-24412948bc6a",
+      "name": "Check if has ID"
+    },
+    {
+      "parameters": {
+        "resource": "thread",
+        "operation": "reply",
+        "threadId": "={{ $('Get a message').item.json.threadId }}",
+        "messageId": "={{ $('Get a message').item.json.id }}",
+        "message": "={{ $json.output }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        2864,
+        -48
+      ],
+      "id": "f68d8054-0388-4f17-af83-74996b6f49c1",
+      "name": "Reply to a message ",
+      "webhookId": "cc44fbfb-f34e-4369-998f-df888d991a71",
+      "credentials": {
+        "gmailOAuth2": "[Enter API Keys]"
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call 'Llama Chatbot'": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items1": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Check if has ID",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out1": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "Get many messages 1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out2": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items2": {
+      "main": [
+        [
+          {
+            "node": "Select Sheets Done",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "If1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If1": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Loop Over Items2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Select Sheets ",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Select Sheets": {
+      "main": [
+        [
+          {
+            "node": "Unpublished Job",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Published Job",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get a document in Google Docs": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get a message": {
+      "main": [
+        [
+          {
+            "node": "AI Agent2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Reply to a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Published Job": {
+      "main": [
+        [
+          {
+            "node": "Split Out1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Unpublished Job": {
+      "main": [
+        [
+          {
+            "node": "Split Out1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Select Sheets ": {
+      "main": [
+        [
+          {
+            "node": "Select Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Reply ": {
+      "main": [
+        [
+          {
+            "node": "Check Reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check  Date": {
+      "main": [
+        [
+          {
+            "node": "Check Reply ",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Loop Over Items1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get many messages ": {
+      "main": [
+        [
+          {
+            "node": "Split Out2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reply to a message": {
+      "main": [
+        [
+          {
+            "node": "Select Sheets Mailed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Select Sheets Done": {
+      "main": [
+        [
+          {
+            "node": "Unpublished Job ",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Published Job ",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Select Sheets Mailed": {
+      "main": [
+        [
+          {
+            "node": "Unpublished Job  ",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Published Job  ",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [
+          {
+            "node": "Select Sheets Done1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Select Sheets Mailed1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get many messages 1": {
+      "main": [
+        [
+          {
+            "node": "Split Out",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Select Sheets Done1": {
+      "main": [
+        [
+          {
+            "node": "Unpublished Job 1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Published Job 1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model2": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent2",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get a document in Google Docs2": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent2",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent2": {
+      "main": [
+        [
+          {
+            "node": "Reply to a message ",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Select Sheets Mailed1": {
+      "main": [
+        [
+          {
+            "node": "Unpublished Job  1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Published Job  1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Select Sheets Mailed3": {
+      "main": [
+        [
+          {
+            "node": "Unpublished Job   ",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Published Job   ",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Reply": {
+      "main": [
+        [
+          {
+            "node": "Get a message",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Loop Over Items1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Published Job   ": {
+      "main": [
+        [
+          {
+            "node": "Simplyfier",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Unpublished Job   ": {
+      "main": [
+        [
+          {
+            "node": "Simplyfier",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simplyfier": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check if has ID": {
+      "main": [
+        [
+          {
+            "node": "Call 'Llama Chatbot'",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Check  Date",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reply to a message ": {
+      "main": [
+        [
+          {
+            "node": "Select Sheets Mailed3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "d9d7f6f3-4807-42f5-8978-f5af33ac0897",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "6cdf5d27045fb7e1435b0238548a86ec1f2381b2f4d1c63069a5643a58b91251"
+  },
+  "nodeGroups": [],
+  "id": "rLbG4FZRjerIURuT",
+  "tags": []
+}
